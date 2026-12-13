@@ -1,0 +1,2 @@
+API: STATUS now reports whether the blocking accessibility service is switched on and running,
+so connected apps can tell when stored targets are not being enforced.

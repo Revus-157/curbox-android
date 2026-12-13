@@ -62,8 +62,8 @@ android {
         applicationId = "neth.iecal.curbox"
         minSdk = 26
         targetSdk = 35
-        versionCode = 40006
-        versionName = "4-hermes.6"
+        versionCode = 40007
+        versionName = "4-hermes.7"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         resValue("string", "app_name", "Curbox")
 

@@ -29,6 +29,8 @@ Use a future epoch-millisecond deadline, at most 26 hours from application time.
 
 These targets are an independent effective blocking layer, not edits to personal groups. Their all-day zero-usage configuration and active state cannot be weakened by editing/deleting personal groups, global keyword toggles or ordinary group cooldowns. Local expiry stops applying the layer; it does not change a user's original groups. `list("MANAGED_POLICIES")` returns retained records for receipt verification; clients must check owner, contents and deadline, and ignore expired records. Group lists include members and derived managed groups while active.
 
+`STATUS.blockerServiceEnabled` (the accessibility service is switched on in the system settings) and `STATUS.blockerServiceRunning` (the system currently has it bound) tell a client whether accepted targets can be enforced at all. A stored target with either value `false` blocks nothing; clients should read both after applying targets and treat a missing key (older Curbox) as unknown.
+
 This is bounded cooperative enforcement, not Android device-owner management. Revoked accessibility access, OS force-stop/data removal, device clock manipulation and administrative control are not made tamper-proof by this API. Ordinary client permission revocation does not mutate a currently retained target; the target still expires locally. No media or administrator permissions are granted by this command.
 
 API 5 implementations advertising `STATUS.managedMediaPackagesSupported=true` also accept
@@ -222,7 +224,7 @@ Use the group lists to find the `id` you pass back as `target` in `execute`.
 | `GRAYSCALE_GROUPS` | `id`, `name`, `isActive`, `apps` |
 | `AUTO_DND_GROUPS` | `id`, `name`, `autoTurnOnDnd` |
 | `UI_HIDER_SCRIPTS` | `id`, `label`, `packageName`, `isEnabled` |
-| `STATUS` | object: `focusActive`, `focusGroup`, `focusRemainingMinutes`, `keywordBlocker`, `reelBlocker`, `reelCounter`, `uiHider`, `mediaControlGranted`, `managedMediaControl`, `managedMediaPackagesSupported`, `browserMediaUriPresent` |
+| `STATUS` | object: `focusActive`, `focusGroup`, `focusRemainingMinutes`, `keywordBlocker`, `reelBlocker`, `reelCounter`, `uiHider`, `mediaControlGranted`, `managedMediaControl`, `managedMediaPackagesSupported`, `browserMediaUriPresent`, `blockerServiceEnabled`, `blockerServiceRunning` |
 
 ```kotlin
 api?.list("FOCUS_GROUPS")

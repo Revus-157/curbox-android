@@ -300,6 +300,8 @@ object CurboxApiCommands {
                     "mediaControlGranted" to ManagedMediaCapability.isGranted(app),
                     "managedMediaControl" to ManagedMediaCapability.status(app),
                     "managedMediaPackagesSupported" to true,
+                    "blockerServiceEnabled" to BlockerHealth.isEnabledInSettings(app),
+                    "blockerServiceRunning" to BlockerHealth.isRunning(app),
                     "browserMediaUriPresent" to
                         ManagedMediaNotificationListener.readBrowserMediaUriPresent(app)
                 )
